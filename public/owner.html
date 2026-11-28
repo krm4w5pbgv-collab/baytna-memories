@@ -4,54 +4,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#806044">
+<meta name="theme-color" content="#263b50">
 <title>لوحة الأونر - ذكريات بيتنا</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f5eee4;color:#493626}
-header{background:#806044;color:white;padding:22px 16px;text-align:center}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fa;color:#263b50}
+header{background:#263b50;color:white;padding:22px 16px;text-align:center}
 header h1{margin:0 0 8px}
-header p{margin:0;color:#f1dfca}
-main{max-width:950px;margin:22px auto;padding:0 14px}
+header p{margin:0;color:#dce4eb}
+main{max-width:1000px;margin:22px auto;padding:0 14px}
 .card{background:white;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 3px 14px #0000000c}
 h2{margin:0 0 15px;font-size:20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
-.field{border:1px solid #e8ded2;border-radius:12px;padding:12px}
+.field{border:1px solid #dce4eb;border-radius:12px;padding:12px}
 .field label{display:block;font-weight:bold;margin-bottom:9px}
-input,select{width:100%;padding:11px;border:1px solid #d8c8b8;border-radius:9px;background:white;color:#493626;font-size:15px}
-input[type=checkbox]{width:22px;height:22px;accent-color:#806044}
+input,select{width:100%;padding:11px;border:1px solid #dce4eb;border-radius:9px;background:white;color:#263b50;font-size:15px}
+input[type=checkbox]{width:22px;height:22px;accent-color:#304d66}
 input[type=color]{height:44px;padding:4px}
 .check{display:flex;align-items:center;justify-content:space-between;gap:10px}
 button{border:0;border-radius:10px;padding:12px 17px;font-size:15px;font-weight:bold;cursor:pointer;margin:4px}
 button:disabled{opacity:.6;cursor:wait}
-.primary{background:#806044;color:white}
-.secondary{background:#eee3d7;color:#493626}
+.primary{background:#304d66;color:white}
+.secondary{background:#eaf0f5;color:#263b50}
 .danger{background:#a63d35;color:white}
 .actions{display:flex;flex-wrap:wrap;gap:7px}
 #message{padding:12px;border-radius:10px;margin-bottom:12px;display:none}
 .success{background:#e5f4e8;color:#236b35}
 .error{background:#fbe8e6;color:#a12d25}
-.log{padding:12px 0;border-bottom:1px solid #eee4da;overflow-wrap:anywhere}
-.muted{color:#8b7968;font-size:13px}
-footer{text-align:center;color:#8b7968;padding:20px}
+.log{padding:12px 0;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+.muted{color:#8294a5;font-size:13px}
+footer{text-align:center;color:#8294a5;padding:20px}
+
+.photo-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+gap:15px;
+margin-top:18px
+}
+
+.photo-card{
+border:1px solid #dce4eb;
+border-radius:14px;
+overflow:hidden;
+background:white
+}
+
+.photo-card img{
+width:100%;
+height:175px;
+object-fit:cover;
+display:block;
+background:#eaf0f5
+}
+
+.photo-info{padding:12px}
+.photo-info p{margin:5px 0;font-size:13px;overflow-wrap:anywhere}
+.photo-info button{width:100%;margin:10px 0 0}
+.photo-status{
+display:inline-block;
+padding:5px 10px;
+border-radius:20px;
+background:#eaf0f5;
+color:#304d66;
+font-size:12px;
+margin-top:7px
+}
+.empty{
+padding:25px;
+text-align:center;
+color:#8294a5;
+background:#f4f7fa;
+border-radius:12px
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>لوحة تحكم الأونر</h1>
 <p>ذكريات بيتنا</p>
 </header>
 
 <main>
+
 <section class="card">
 <h2>إدارة الإعدادات</h2>
 <div id="message"></div>
 <div class="muted" id="count">جاري تحميل الإعدادات...</div>
 <div class="grid" id="settings"></div>
+
 <div class="actions" style="margin-top:18px">
 <button class="primary" id="saveBtn" onclick="saveSettings()">حفظ جميع الإعدادات</button>
 <button class="secondary" onclick="loadSettings()">تحديث البيانات</button>
 </div>
+</section>
+
+<!-- إدارة الصور الجديدة -->
+<section class="card">
+
+<h2>🖼️ إدارة صور الذكريات</h2>
+
+<p class="muted">
+هنا تستطيع مشاهدة صور جميع الحسابات وحذف أي صورة من الذكريات الخاصة أو العامة.
+</p>
+
+<div id="photoMessage" class="muted">
+جاري تحميل الصور...
+</div>
+
+<div id="photoGrid" class="photo-grid"></div>
+
+<div class="actions" style="margin-top:15px">
+<button class="primary" id="refreshPhotos" onclick="loadMemories()">
+تحديث الصور
+</button>
+</div>
+
 </section>
 
 <section class="card">
@@ -66,11 +136,17 @@ footer{text-align:center;color:#8b7968;padding:20px}
 <button class="danger" onclick="lockOwner()">قفل لوحة الأونر</button>
 <button class="secondary" onclick="location.href='/home.html'">العودة للموقع</button>
 </section>
+
 </main>
 
-<footer>ذكريات بيتنا ©</footer>
+<footer>
+ذكريات بيتنا © 2026
+<br>
+تطوير وبرمجة: فهد المحيش
+</footer>
 
 <script>
+
 const API="/api/owner/control";
 
 const fields=[
@@ -123,9 +199,12 @@ headers:{
 "Content-Type":"application/json"
 }
 });
+
 let data={};
 try{data=await response.json()}catch(e){}
+
 if(!response.ok)throw new Error(data.error||"تعذر تنفيذ الطلب.");
+
 return data;
 }
 
@@ -136,38 +215,52 @@ container.innerHTML="";
 fields.forEach(field=>{
 const wrapper=document.createElement("div");
 wrapper.className="field";
+
 const label=document.createElement("label");
 label.textContent=field.label;
+
 let input;
 
 if(field.type==="boolean"){
 const line=document.createElement("div");
 line.className="check";
+
 input=document.createElement("input");
 input.type="checkbox";
 input.checked=Boolean(settings[field.key]);
 input.dataset.key=field.key;
+
 line.append("تشغيل / إيقاف",input);
 wrapper.append(label,line);
+
 }else if(field.type==="select"){
 input=document.createElement("select");
 input.dataset.key=field.key;
+
 field.options.forEach(option=>{
 const item=document.createElement("option");
 item.value=option[0];
 item.textContent=option[1];
 input.appendChild(item);
 });
+
 input.value=settings[field.key]??field.options[0][0];
 wrapper.append(label,input);
+
 }else{
 input=document.createElement("input");
 input.type=field.type;
 input.dataset.key=field.key;
 input.value=settings[field.key]??"";
-if(field.type==="number"){input.step="1";input.min="0";}
+
+if(field.type==="number"){
+input.step="1";
+input.min="0";
+}
+
 wrapper.append(label,input);
 }
+
 container.appendChild(wrapper);
 });
 document.getElementById("count").textContent="عدد الإعدادات: "+fields.length;
@@ -213,8 +306,10 @@ await request(API+"/settings",{
 method:"PUT",
 body:JSON.stringify({settings:values})
 });
+
 showMessage("تم حفظ الإعدادات بنجاح.","success");
 await loadSettings();
+
 }catch(error){
 showMessage(error.message,"error");
 }finally{
@@ -223,47 +318,192 @@ button.textContent="حفظ جميع الإعدادات";
 }
 }
 
+// تحميل جميع صور الذكريات
+async function loadMemories(){
+
+const container=document.getElementById("photoGrid");
+const message=document.getElementById("photoMessage");
+const button=document.getElementById("refreshPhotos");
+
+container.innerHTML="";
+message.textContent="جاري تحميل الصور...";
+
+button.disabled=true;
+
+try{
+
+const data=await request("/api/owner/memories");
+const memories=data.memories||[];
+
+if(!memories.length){
+message.textContent="لا توجد صور ذكريات حاليًا.";
+container.innerHTML='<div class="empty">لا توجد صور لعرضها.</div>';
+return;
+}
+
+message.textContent="عدد الصور: "+memories.length;
+
+memories.forEach(memory=>{
+
+const card=document.createElement("article");
+card.className="photo-card";
+
+if(memory.image_url){
+const img=document.createElement("img");
+img.src=memory.image_url;
+img.alt="صورة ذكرى";
+img.loading="lazy";
+card.appendChild(img);
+}else{
+const placeholder=document.createElement("div");
+placeholder.className="empty";
+placeholder.textContent="الصورة غير متاحة";
+card.appendChild(placeholder);
+}
+
+const info=document.createElement("div");
+info.className="photo-info";
+
+const owner=document.createElement("p");
+owner.textContent="صاحب الصورة: "+memory.username;
+
+const account=document.createElement("p");
+account.textContent="رقم الحساب: "+memory.account_number;
+
+const caption=document.createElement("p");
+caption.textContent="الوصف: "+(memory.caption||"بدون وصف");
+
+const status=document.createElement("span");
+status.className="photo-status";
+status.textContent=memory.visibility==="public"?"صورة عامة":"صورة خاصة";
+
+const date=document.createElement("p");
+date.className="muted";
+date.textContent=memory.created_at
+?new Date(memory.created_at).toLocaleDateString("ar-SA")
+:"";
+
+const deleteButton=document.createElement("button");
+deleteButton.className="danger";
+deleteButton.textContent="حذف الصورة";
+
+deleteButton.addEventListener("click",()=>{
+deleteMemory(memory.id,deleteButton);
+});
+
+info.append(owner,account,caption,status,date,deleteButton);
+card.appendChild(info);
+container.appendChild(card);
+
+});
+
+}catch(error){
+message.textContent=error.message;
+container.innerHTML="";
+}finally{
+button.disabled=false;
+}
+
+}
+
+// حذف صورة بواسطة الأونر
+async function deleteMemory(id,button){
+
+const confirmed=confirm(
+"هل أنت متأكد من حذف هذه الصورة نهائيًا؟\nلن يمكن استرجاعها بعد الحذف."
+);
+
+if(!confirmed)return;
+
+button.disabled=true;
+button.textContent="جاري الحذف...";
+
+try{
+
+await request("/api/owner/memories/"+encodeURIComponent(id),{
+method:"DELETE"
+});
+
+alert("تم حذف الصورة بنجاح.");
+await loadMemories();
+
+}catch(error){
+
+alert(error.message);
+button.disabled=false;
+button.textContent="حذف الصورة";
+
+}
+
+}
+
 async function loadLogs(){
+
 const container=document.getElementById("logs");
 container.textContent="جاري تحميل السجل...";
+
 try{
+
 const data=await request(API+"/logs");
 const logs=data.logs||[];
+
 container.innerHTML="";
+
 if(!logs.length){
 container.textContent="لا توجد تغييرات مسجلة حتى الآن.";
 return;
 }
+
 logs.forEach(item=>{
+
 const row=document.createElement("div");
 row.className="log";
+
 const action=document.createElement("strong");
 action.textContent=item.action||"تغيير إعداد";
+
 const details=document.createElement("div");
 details.className="muted";
-details.textContent=item.created_at?new Date(item.created_at).toLocaleString("ar-SA"):"";
+details.textContent=item.created_at
+?new Date(item.created_at).toLocaleString("ar-SA")
+:"";
+
 const account=document.createElement("div");
 account.className="muted";
 account.textContent="رقم الحساب: "+(item.account_number??"غير معروف");
+
 row.append(action,details,account);
 container.appendChild(row);
+
 });
+
 }catch(error){
 container.textContent=error.message;
 }
+
 }
 
 async function lockOwner(){
+
 try{
-await request("/api/owner/lock",{method:"POST",body:"{}"});
+await request("/api/owner/lock",{
+method:"POST",
+body:"{}"
+});
+
 location.href="/home.html";
+
 }catch(error){
 showMessage(error.message,"error");
 }
+
 }
 
 loadSettings();
 loadLogs();
+loadMemories();
+
 </script>
+
 </body>
 </html>
