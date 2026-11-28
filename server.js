@@ -113,7 +113,7 @@ function requireOwnerUnlocked(req, res, next) {
   next();
 }
 
-// ربط نظام إعدادات الأونر الجديد
+// نظام إعدادات الأونر
 const ownerAdminRouter = require("./owner-admin");
 app.use(
   "/api/owner/control",
@@ -713,6 +713,114 @@ app.get(
   }
 );
 
+// =====================================
+// إدارة صور الذكريات بواسطة الأونر
+// =====================================
+
+// عرض جميع صور الذكريات
+app.get(
+  "/api/owner/memories",
+  requireLogin,
+  requireOwnerUnlocked,
+  async (req, res, next) => {
+    try {
+      const result = await pool.query(`
+        SELECT
+          m.id,
+          m.storage_path,
+          m.caption,
+          m.visibility,
+          m.created_at,
+          a.username,
+          a.number AS account_number
+        FROM memories m
+        JOIN accounts a ON a.number = m.owner_account_id
+        ORDER BY m.created_at DESC
+        LIMIT 200
+      `);
+
+      const memories = [];
+
+      for (const memory of result.rows) {
+        let image_url = null;
+
+        if (memory.storage_path) {
+          const { data, error } = await supabase.storage
+            .from(BUCKET)
+            .createSignedUrl(memory.storage_path, 600);
+
+          if (error) throw error;
+          image_url = data.signedUrl;
+        }
+
+        memories.push({
+          id: memory.id,
+          username: memory.username,
+          account_number: memory.account_number,
+          caption: memory.caption,
+          visibility: memory.visibility,
+          created_at: memory.created_at,
+          image_url
+        });
+      }
+
+      res.json({ memories });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// حذف أي صورة ذكريات بواسطة الأونر
+app.delete(
+  "/api/owner/memories/:id",
+  requireLogin,
+  requireOwnerUnlocked,
+  async (req, res, next) => {
+    try {
+      const memoryId = String(req.params.id);
+
+      if (!/^\d+$/.test(memoryId)) {
+        return res.status(400).json({
+          error: "رقم الصورة غير صحيح."
+        });
+      }
+
+      const result = await pool.query(
+        `SELECT id, storage_path
+         FROM memories
+         WHERE id = $1`,
+        [memoryId]
+      );
+
+      const memory = result.rows[0];
+
+      if (!memory) {
+        return res.status(404).json({
+          error: "الصورة غير موجودة."
+        });
+      }
+
+      if (memory.storage_path) {
+        const { error } = await supabase.storage
+          .from(BUCKET)
+          .remove([memory.storage_path]);
+
+        if (error) throw error;
+      }
+
+      await pool.query(
+        "DELETE FROM memories WHERE id = $1",
+        [memory.id]
+      );
+
+      res.json({ success: true });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
 // حفظ صورة خاصة
 app.post("/api/memories/private", requireLogin, upload.single("photo"), async (req, res, next) => {
   let uploadedPath = null;
@@ -936,7 +1044,7 @@ app.post("/api/notifications/read-all", requireLogin, async (req, res, next) => 
   }
 });
 
-// حذف صورة
+// حذف صورة المستخدم نفسه
 app.delete("/api/memories/:id", requireLogin, async (req, res, next) => {
   try {
     const result = await pool.query(
