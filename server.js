@@ -778,7 +778,7 @@ app.delete(
   requireOwnerUnlocked,
   async (req, res, next) => {
     try {
-      const memoryId = String(req.params.id);
+      const memoryId = String(req.params.id || "");
 
       if (!/^\d+$/.test(memoryId)) {
         return res.status(400).json({
@@ -801,21 +801,30 @@ app.delete(
         });
       }
 
+      // حذف الملف من التخزين أولًا
       if (memory.storage_path) {
         const { error } = await supabase.storage
           .from(BUCKET)
           .remove([memory.storage_path]);
 
-        if (error) throw error;
+        if (error) {
+          console.error("Supabase image deletion error:", error.message);
+          return res.status(500).json({
+            error: "تعذر حذف الصورة من التخزين. لم يتم حذف سجلها."
+          });
+        }
       }
 
+      // حذف سجل الذكرى من قاعدة البيانات
       await pool.query(
         "DELETE FROM memories WHERE id = $1",
         [memory.id]
       );
 
-      res.json({ success: true });
+      return res.json({ success: true });
+
     } catch (error) {
+      console.error("Owner memory deletion error:", error);
       next(error);
     }
   }
