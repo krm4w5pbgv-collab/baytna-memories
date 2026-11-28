@@ -1,0 +1,13 @@
+
+{
+  "id": "/",
+  "name": "ذكريات بيتنا",
+  "short_name": "بيتنا",
+  "description": "مساحة عائلتنا لحفظ الذكريات والصور",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#172b4d",
+  "orientation": "portrait"
+}
