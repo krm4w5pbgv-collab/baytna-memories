@@ -4,8 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f2e8d8">
+  <meta name="theme-color" content="#f4f7fa">
   <title>ذكريات بيتنا</title>
+
   <style>
     * {
       box-sizing: border-box;
@@ -17,109 +18,159 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: #f2e8d8;
+      padding: 24px;
+      background: #f4f7fa;
       font-family: Tahoma, Arial, sans-serif;
-      color: #493526;
+      color: #263b50;
     }
 
     .login-card {
       width: 100%;
-      max-width: 390px;
-      padding: 38px 28px;
+      max-width: 480px;
+      padding: 42px 32px;
       text-align: center;
-      background: #fffaf1;
-      border: 1px solid #d8c3a5;
-      border-radius: 8px;
-      box-shadow: 0 12px 35px #60452b18;
+      background: #fff;
+      border: 1px solid #dce4eb;
+      border-radius: 22px;
+      box-shadow: 0 12px 40px rgba(38,59,80,.07);
     }
 
-    .house {
-      font-size: 43px;
-      margin-bottom: 12px;
+    .logo {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 22px;
+      background: #eaf0f5;
+      color: #263b50;
+      font-size: 42px;
     }
 
     h1 {
-      margin: 0 0 10px;
-      font-size: 27px;
-      color: #68472f;
+      margin: 0 0 12px;
+      font-size: 30px;
+      color: #263b50;
     }
 
     .subtitle {
-      margin-bottom: 30px;
-      color: #94765c;
-      font-size: 14px;
+      margin-bottom: 35px;
+      color: #71869a;
+      font-size: 15px;
+      line-height: 1.8;
     }
 
     .field {
       text-align: right;
-      margin-bottom: 17px;
+      margin-bottom: 22px;
     }
 
     label {
       display: block;
-      margin-bottom: 8px;
-      font-size: 14px;
+      margin-bottom: 10px;
+      font-size: 15px;
       font-weight: bold;
+      color: #263b50;
     }
 
     input {
       width: 100%;
-      padding: 14px;
-      border: 1px solid #d8c3a5;
-      border-radius: 5px;
-      background: #fffdf8;
-      color: #493526;
-      font-size: 15px;
+      padding: 17px;
+      border: 1px solid #dce4eb;
+      border-radius: 12px;
+      background: #fbfcfd;
+      color: #263b50;
+      font-size: 16px;
       outline: none;
+      transition: .2s;
     }
 
     input:focus {
-      border-color: #96704c;
+      border-color: #718da5;
+      background: #fff;
+      box-shadow: 0 0 0 3px #eaf0f5;
+    }
+
+    input::placeholder {
+      color: #aab5bf;
     }
 
     button {
       width: 100%;
-      padding: 14px;
-      margin-top: 8px;
+      padding: 17px;
+      margin-top: 12px;
       border: none;
-      border-radius: 5px;
-      background: #765337;
-      color: white;
-      font-size: 16px;
+      border-radius: 13px;
+      background: #304d66;
+      color: #fff;
+      font-size: 17px;
       font-weight: bold;
       cursor: pointer;
+      transition: .2s;
     }
 
-    button:active {
-      opacity: .85;
+    button:hover {
+      background: #263b50;
+    }
+
+    button:disabled {
+      opacity: .65;
+      cursor: not-allowed;
     }
 
     #message {
       min-height: 22px;
       margin-top: 16px;
       font-size: 13px;
-      color: #a13b32;
+      color: #c04444;
     }
 
     .footer {
-      margin-top: 25px;
-      padding-top: 18px;
-      border-top: 1px solid #e5d8c5;
-      color: #a28a70;
-      font-size: 12px;
+      margin-top: 42px;
+      padding-top: 22px;
+      border-top: 1px solid #e5ebf0;
+      color: #8294a5;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    .copyright {
+      color: #304d66;
+      font-weight: bold;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 14px;
+      }
+
+      .login-card {
+        padding: 36px 22px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <main class="login-card">
-    <div class="house">🏠</div>
+
+    <div class="logo">⌂</div>
 
     <h1>ذكريات بيتنا</h1>
-    <p class="subtitle">أهلًا بعودتك، سجّل دخولك للمتابعة</p>
+
+    <p class="subtitle">
+      أهلًا بعودتك، سجّل دخولك للمتابعة
+    </p>
 
     <form id="loginForm">
+
       <div class="field">
         <label for="username">اسم المستخدم</label>
         <input
@@ -144,11 +195,30 @@
         >
       </div>
 
-      <button type="submit" id="loginButton">تسجيل الدخول</button>
+      <button type="submit" id="loginButton">
+        تسجيل الدخول
+      </button>
+
       <p id="message" role="alert"></p>
+
     </form>
 
-    <div class="footer">ذكريات تجمعنا دائمًا</div>
+    <div class="footer">
+      ذكريات تجمعنا دائمًا
+
+      <br>
+
+      <span class="copyright">
+        © 2026 جميع الحقوق محفوظة
+      </span>
+
+      <br>
+
+      <span class="copyright">
+        تطوير وبرمجة: فهد المحيش
+      </span>
+    </div>
+
   </main>
 
   <script>
@@ -179,13 +249,16 @@
         const data = await response.json();
 
         if (!response.ok) {
-          message.textContent = data.error || "تعذر تسجيل الدخول.";
+          message.textContent =
+            data.error || "تعذر تسجيل الدخول.";
           return;
         }
 
         location.href = "/home.html";
+
       } catch {
         message.textContent = "تعذر الاتصال بالموقع.";
+
       } finally {
         button.disabled = false;
         button.textContent = "تسجيل الدخول";
