@@ -274,5 +274,23 @@
     });
   </script>
 
+  <!-- تشغيل التطبيق -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js")
+          .then(registration => {
+            console.log(
+              "Baytna App is ready:",
+              registration.scope
+            );
+          })
+          .catch(error => {
+            console.error("Service Worker Error:", error);
+          });
+      });
+    }
+  </script>
+
 </body>
 </html>
